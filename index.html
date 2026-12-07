@@ -1,0 +1,3372 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Luís Torres Consultoria — Consultoria comercial e automatizações para FMCG">
+  <meta property="og:image" content="https://luistorresconsultoria.com.br/img/rede-varejo.webp">
+  <link rel="canonical" href="https://luistorresconsultoria.com.br/">
+  <title>Luís Torres Consultoria — Estrutura Comercial e Automação para Alimentos e FMCG</title>
+  <meta name="description" content="Consultoria comercial e automatizações para indústrias de alimentos e bens de consumo (FMCG). Mais de 30 anos de experiência da grande rede ao pequeno varejo." />
+  
+  <!-- Google Fonts: Fraunces (Editorial Display Serif) & Inter (Clean Swiss Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & SYSTEM VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-primary: #f6f4ef;
+      --bg-secondary: #edeae2;
+      --bg-card: #fbfaf7;
+      --text-primary: #111111;
+      --text-secondary: #4a4945;
+      --text-muted: #76746e;
+      --accent-petrol: #0e4d45;
+      --accent-petrol-dark: #09352f;
+      --accent-petrol-light: #166359;
+      --accent-lime: #d7f36b;
+      --accent-lime-dim: rgba(215, 243, 107, 0.16);
+      --border-hairline: rgba(17, 17, 17, 0.12);
+      --border-hairline-strong: rgba(17, 17, 17, 0.24);
+      --border-light: rgba(246, 244, 239, 0.14);
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1320px;
+    }
+
+    /* ==========================================================================
+       RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.024;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==========================================================================
+       LAYOUT & 12-COLUMN GRID SYSTEM
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(1.25rem, 4vw, 3.5rem);
+      padding-right: clamp(1.25rem, 4vw, 3.5rem);
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    }
+
+    .section-pad {
+      padding-top: clamp(4.5rem, 9vw, 8.5rem);
+      padding-bottom: clamp(4.5rem, 9vw, 8.5rem);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-dark {
+      background-color: var(--accent-petrol);
+      color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    /* Magazine Section Eyebrow */
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-dark .section-eyebrow {
+      color: rgba(246, 244, 239, 0.72);
+    }
+
+    .section-eyebrow .num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      color: var(--accent-petrol);
+      font-weight: 400;
+    }
+
+    .section-dark .section-eyebrow .num {
+      color: var(--accent-lime);
+    }
+
+    .display-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-size: clamp(2.1rem, 4.4vw, 3.75rem);
+    }
+
+    /* ==========================================================================
+       BUTTONS & INTERACTIVE CONTROLS
+       ========================================================================== */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      background-color: var(--accent-petrol);
+      color: var(--bg-primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      padding: 0.95rem 1.75rem;
+      border-radius: 3px;
+      border: 1px solid var(--accent-petrol);
+      transition: transform 0.35s var(--ease-editorial), background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-petrol-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px rgba(14, 77, 69, 0.35);
+    }
+
+    .btn-lime {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      background-color: var(--accent-lime);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      padding: 1rem 1.9rem;
+      border-radius: 3px;
+      border: 1px solid var(--accent-lime);
+      transition: transform 0.35s var(--ease-editorial), background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-lime:hover {
+      background-color: #e2fa82;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -8px rgba(215, 243, 107, 0.25);
+    }
+
+    .link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-hairline-strong);
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .link-arrow span.arrow {
+      display: inline-block;
+      transition: transform 0.35s var(--ease-editorial);
+    }
+
+    .link-arrow:hover {
+      border-color: var(--accent-petrol);
+      color: var(--accent-petrol);
+    }
+
+    .link-arrow:hover span.arrow {
+      transform: translateX(4px);
+    }
+
+    /* ==========================================================================
+       01. STICKY MINIMALIST NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(246, 244, 239, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.3s ease;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 1.5rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .brand-logo .mark {
+      position: relative;
+      flex: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      background: var(--accent-petrol);
+      color: #f6f4ef;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      padding-bottom: 5px;
+    }
+
+    .brand-logo .mark::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      bottom: 9px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: #d7f36b;
+    }
+
+    .brand-logo .words {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .brand-logo .name {
+      font-family: var(--font-sans);
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-logo .sub {
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--accent-petrol);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      position: relative;
+      padding: 0.25rem 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1px;
+      background-color: var(--accent-petrol);
+      transition: width 0.3s var(--ease-editorial);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-client-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 0.45rem 0.75rem;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .nav-client-link .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-petrol);
+    }
+
+    .nav-client-link:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hairline);
+      background-color: rgba(17, 17, 17, 0.03);
+    }
+
+    .nav-cta {
+      padding: 0.65rem 1.2rem;
+      font-size: 0.82rem;
+    }
+
+    /* Mobile Hamburger */
+    .hamburger-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 42px;
+      height: 42px;
+      gap: 5px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background-color: var(--text-primary);
+      transition: transform 0.3s var(--ease-editorial), opacity 0.2s ease;
+    }
+
+    .hamburger-btn.open span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .hamburger-btn.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger-btn.open span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    .mobile-drawer {
+      display: none;
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 1.5rem clamp(1.25rem, 4vw, 3.5rem) 2rem;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+      animation: drawerSlide 0.35s var(--ease-editorial);
+    }
+
+    @keyframes drawerSlide {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .mobile-drawer li a {
+      display: block;
+      padding: 0.75rem 0;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .mobile-drawer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       02. HERO SPLIT SECTION
+       ========================================================================== */
+    .hero {
+      padding-top: clamp(3.5rem, 7vw, 6.25rem);
+      padding-bottom: clamp(4rem, 8vw, 7rem);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-left {
+      grid-column: span 7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: clamp(0rem, 2vw, 2rem);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-petrol);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background-color: var(--accent-petrol);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.55rem, 5.4vw, 4.9rem); /* up to ~78-80px */
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent-petrol);
+    }
+
+    .hero-credential {
+      font-size: 1.02rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+      margin-bottom: 2.25rem;
+      max-width: 540px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem 2rem;
+    }
+
+    /* Right Column: Live Commercial Management Dashboard UI */
+    .hero-right {
+      grid-column: span 5;
+      display: flex;
+      align-items: center;
+    }
+
+    .dashboard-card {
+      width: 100%;
+      background: linear-gradient(165deg, #10564d 0%, #0a3c36 100%);
+      color: var(--bg-primary);
+      border-radius: 6px;
+      border: 1px solid rgba(215, 243, 107, 0.22);
+      box-shadow: 0 28px 60px -18px rgba(9, 53, 47, 0.42);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle architectural grid lines inside dashboard */
+    .dashboard-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(246, 244, 239, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(246, 244, 239, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .dash-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid rgba(246, 244, 239, 0.12);
+    }
+
+    .dash-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .dash-window-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .dash-window-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: rgba(246, 244, 239, 0.28);
+    }
+
+    .dash-title {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(246, 244, 239, 0.92);
+    }
+
+    .dash-badge-demo {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-lime);
+      background-color: rgba(215, 243, 107, 0.12);
+      border: 1px solid rgba(215, 243, 107, 0.28);
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+    }
+
+    /* Dashboard Grid Modules */
+    .dash-modules {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .dash-panel {
+      background-color: rgba(7, 39, 35, 0.65);
+      border: 1px solid rgba(246, 244, 239, 0.1);
+      border-radius: 4px;
+      padding: 1rem 1.1rem;
+    }
+
+    .dash-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+
+    .dash-panel-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(246, 244, 239, 0.68);
+    }
+
+    .dash-panel-meta {
+      font-size: 0.72rem;
+      color: var(--accent-lime);
+      font-weight: 500;
+    }
+
+    /* Bar Chart: Positivação por Região */
+    .bar-chart {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.65rem;
+      align-items: flex-end;
+      height: 92px;
+      padding-top: 0.5rem;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-track {
+      width: 100%;
+      max-width: 28px;
+      height: 68px;
+      background-color: rgba(246, 244, 239, 0.06);
+      border-radius: 2px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 100%;
+      background: linear-gradient(180deg, var(--accent-lime) 0%, rgba(215, 243, 107, 0.55) 100%);
+      border-radius: 2px 2px 0 0;
+      transform-origin: bottom;
+      animation: barGrow 1.2s var(--ease-editorial) forwards;
+    }
+
+    @keyframes barGrow {
+      from { transform: scaleY(0.1); }
+      to { transform: scaleY(1); }
+    }
+
+    .bar-region {
+      font-size: 0.65rem;
+      letter-spacing: 0.05em;
+      color: rgba(246, 244, 239, 0.65);
+    }
+
+    /* Ruptura Trend Indicator */
+    .ruptura-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .ruptura-status {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .ruptura-main {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .ruptura-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: rgba(215, 243, 107, 0.16);
+      color: var(--accent-lime);
+      font-size: 0.8rem;
+    }
+
+    .ruptura-sub {
+      font-size: 0.72rem;
+      color: rgba(246, 244, 239, 0.62);
+    }
+
+    .sparkline-svg {
+      width: 120px;
+      height: 38px;
+      overflow: visible;
+    }
+
+    .sparkline-path {
+      fill: none;
+      stroke: var(--accent-lime);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 180;
+      stroke-dashoffset: 180;
+      animation: drawSparkline 1.6s var(--ease-editorial) 0.3s forwards;
+    }
+
+    @keyframes drawSparkline {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Active Automations List */
+    .auto-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .auto-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.65rem;
+      background-color: rgba(246, 244, 239, 0.04);
+      border: 1px solid rgba(246, 244, 239, 0.07);
+      border-radius: 3px;
+      font-size: 0.78rem;
+    }
+
+    .auto-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: rgba(246, 244, 239, 0.92);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-lime);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-lime);
+      animation: pulseRing 2s infinite ease-out;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .auto-state {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--accent-lime);
+      letter-spacing: 0.04em;
+    }
+
+    .dash-footer-note {
+      position: relative;
+      margin-top: 0.95rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(246, 244, 239, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: rgba(246, 244, 239, 0.55);
+    }
+
+    /* ==========================================================================
+       03. INFINITE MARQUEE STRIP
+       ========================================================================== */
+    .marquee-strip {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 1.15rem 0;
+      overflow: hidden;
+      display: flex;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      min-width: 100%;
+      animation: marqueeScroll 34s linear infinite;
+    }
+
+    .marquee-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100%); }
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      padding-right: 1.75rem;
+    }
+
+    .marquee-item::after {
+      content: "·";
+      margin-left: 1.75rem;
+      color: var(--accent-petrol);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       04. SECTION 01 — VOCÊ SE RECONHECE?
+       ========================================================================== */
+    .pain-header {
+      grid-column: span 5;
+      padding-right: 1.5rem;
+    }
+
+    .pain-list-wrap {
+      grid-column: span 7;
+    }
+
+    .pain-list {
+      list-style: none;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .pain-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 1.75rem 0.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.3s ease, padding-left 0.35s var(--ease-editorial);
+    }
+
+    .pain-item:hover {
+      background-color: rgba(14, 77, 69, 0.035);
+      padding-left: 1.1rem;
+    }
+
+    .pain-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--accent-petrol);
+    }
+
+    .pain-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+      font-weight: 400;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       05. SECTION 02 — SEIS FRENTES DE TRABALHO
+       ========================================================================== */
+    .frentes-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .frentes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border-hairline);
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .frente-card {
+      position: relative;
+      padding: 2.35rem 2rem;
+      background-color: var(--bg-primary);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 265px;
+      transition: background-color 0.4s var(--ease-editorial), color 0.35s ease;
+      overflow: hidden;
+    }
+
+    .frente-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background-color: var(--accent-lime);
+      transition: width 0.45s var(--ease-editorial);
+    }
+
+    .frente-card:hover {
+      background-color: var(--accent-petrol);
+      color: var(--bg-primary);
+    }
+
+    .frente-card:hover::before {
+      width: 100%;
+    }
+
+    .frente-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+    }
+
+    .frente-index {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      transition: color 0.35s ease;
+    }
+
+    .frente-card:hover .frente-index {
+      color: var(--accent-lime);
+    }
+
+    .frente-icon {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--accent-petrol);
+      transition: all 0.35s var(--ease-editorial);
+    }
+
+    .frente-card:hover .frente-icon {
+      border-color: rgba(215, 243, 107, 0.4);
+      color: var(--accent-lime);
+      transform: rotate(45deg);
+    }
+
+    .frente-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.015em;
+    }
+
+    .frente-desc {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      opacity: 0.86;
+      transform: translateY(4px);
+      transition: color 0.35s ease, opacity 0.35s ease, transform 0.35s var(--ease-editorial);
+    }
+
+    .frente-card:hover .frente-desc {
+      color: rgba(246, 244, 239, 0.88);
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       06. SECTION 03 — AUTOMAÇÃO E REDUÇÃO DE CUSTOS (DARK PETROL)
+       ========================================================================== */
+    .auto-intro-grid {
+      align-items: end;
+      margin-bottom: 4.5rem;
+    }
+
+    .auto-title-col {
+      grid-column: span 6;
+    }
+
+    .auto-copy-col {
+      grid-column: span 6;
+    }
+
+    .auto-lead {
+      font-size: 1.12rem;
+      line-height: 1.68;
+      color: rgba(246, 244, 239, 0.86);
+      max-width: 560px;
+    }
+
+    .auto-highlight {
+      color: var(--accent-lime);
+      font-weight: 500;
+    }
+
+    /* 4-step Horizontal Flow with Animated Connecting Line */
+    .flow-wrapper {
+      position: relative;
+      padding: 2.5rem 0 3.25rem;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 3rem;
+    }
+
+    .flow-line-bg {
+      position: absolute;
+      top: 4.15rem;
+      left: 4%;
+      right: 4%;
+      height: 1px;
+      background-color: rgba(246, 244, 239, 0.18);
+      z-index: 1;
+    }
+
+    .flow-line-progress {
+      position: absolute;
+      top: 4.15rem;
+      left: 4%;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(215, 243, 107, 0.4), var(--accent-lime));
+      z-index: 2;
+      transition: width 1.6s var(--ease-editorial);
+    }
+
+    .flow-wrapper.in-view .flow-line-progress {
+      width: 92%;
+    }
+
+    .flow-steps {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .flow-step {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .flow-node {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--accent-petrol-dark);
+      border: 1px solid rgba(215, 243, 107, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--accent-lime);
+      box-shadow: 0 0 0 8px var(--accent-petrol);
+      transition: transform 0.35s var(--ease-editorial), background-color 0.3s ease;
+    }
+
+    .flow-step:hover .flow-node {
+      background-color: var(--accent-lime);
+      color: var(--text-primary);
+      transform: scale(1.08);
+    }
+
+    .flow-step-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--bg-primary);
+    }
+
+    .flow-step-desc {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: rgba(246, 244, 239, 0.72);
+    }
+
+    .auto-cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .auto-condition-note {
+      font-size: 0.85rem;
+      color: rgba(246, 244, 239, 0.72);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .auto-condition-note::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-lime);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       07. SECTION 04 — RESULTADOS (ANIMATED COUNTERS)
+       ========================================================================== */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      margin-top: 2.5rem;
+    }
+
+    .result-item {
+      padding: 2.75rem 1.75rem 2.75rem 0;
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .result-item:not(:first-child) {
+      padding-left: 1.75rem;
+    }
+
+    .result-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .result-number {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.75rem, 4.4vw, 4.35rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--accent-petrol);
+    }
+
+    .result-caption {
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       08. SECTION 05 — COMO TRABALHO (4-COLUMN HORIZONTAL TIMELINE)
+       ========================================================================== */
+    .method-timeline {
+      margin-top: 3.5rem;
+      position: relative;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+      position: relative;
+    }
+
+    .method-grid::before {
+      content: "";
+      position: absolute;
+      top: 11px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--border-hairline-strong);
+      z-index: 1;
+    }
+
+    .method-col {
+      position: relative;
+      z-index: 2;
+      padding-top: 2.25rem;
+    }
+
+    .method-dot {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: var(--bg-primary);
+      border: 2px solid var(--accent-petrol);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .method-col:hover .method-dot {
+      background-color: var(--accent-petrol);
+      transform: scale(1.2);
+    }
+
+    .method-step-num {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-petrol);
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .method-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      margin-bottom: 0.65rem;
+      color: var(--text-primary);
+    }
+
+    .method-desc {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       09. SECTION 06 — TRAJETÓRIA & FORMAÇÃO
+       ========================================================================== */
+    .trajetoria-left {
+      grid-column: span 4;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-hairline-strong);
+      border-radius: 0; /* sharp corners as requested */
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    /* Architectural geometric editorial frame (no stock photo) */
+    .portrait-frame::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--border-hairline);
+      pointer-events: none;
+    }
+
+    .portrait-monogram {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--accent-petrol);
+      letter-spacing: -0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .portrait-sub-arch {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .portrait-caption {
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .portrait-caption span.role-tag {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .trajetoria-right {
+      grid-column: span 8;
+      padding-left: clamp(0rem, 2vw, 2.5rem);
+    }
+
+    .career-timeline {
+      border-top: 1px solid var(--border-hairline);
+      margin-top: 2rem;
+    }
+
+    .career-row {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 1.5rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--border-hairline);
+      align-items: baseline;
+    }
+
+    .career-period {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--accent-petrol);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .career-role {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    /* Formação Sub-block */
+    .education-block {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-hairline-strong);
+    }
+
+    .education-heading {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 2rem;
+    }
+
+    .edu-item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .edu-item::before {
+      content: "—";
+      color: var(--accent-petrol);
+      font-family: var(--font-serif);
+    }
+
+    /* ==========================================================================
+       10. SECTION 07 — PERGUNTAS FREQUENTES (ACCORDION)
+       ========================================================================== */
+    .faq-left {
+      grid-column: span 5;
+    }
+
+    .faq-right {
+      grid-column: span 7;
+    }
+
+    .accordion {
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1.65rem 0;
+      text-align: left;
+      font-family: var(--font-serif);
+      font-size: clamp(1.18rem, 1.9vw, 1.45rem);
+      font-weight: 400;
+      color: var(--text-primary);
+      transition: color 0.25s ease;
+    }
+
+    .accordion-trigger:hover {
+      color: var(--accent-petrol);
+    }
+
+    .accordion-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: var(--accent-petrol);
+      flex-shrink: 0;
+      transition: transform 0.35s var(--ease-editorial), background-color 0.25s ease;
+    }
+
+    .accordion-item.active .accordion-icon {
+      transform: rotate(45deg);
+      background-color: var(--accent-petrol);
+      color: var(--bg-primary);
+      border-color: var(--accent-petrol);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.42s var(--ease-editorial);
+    }
+
+    .accordion-body {
+      padding-bottom: 1.75rem;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 600px;
+    }
+
+    /* ==========================================================================
+       11. FINAL CTA & FORM SECTION (DARK PETROL)
+       ========================================================================== */
+    .cta-left {
+      grid-column: span 6;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: clamp(0rem, 2vw, 2.5rem);
+    }
+
+    .cta-heading {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.3rem, 4.6vw, 4rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--bg-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-sub {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: rgba(246, 244, 239, 0.78);
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-direct-meta {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.85rem;
+      color: rgba(246, 244, 239, 0.68);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .cta-right {
+      grid-column: span 6;
+    }
+
+    .lead-form-card {
+      background-color: rgba(7, 39, 35, 0.72);
+      border: 1px solid rgba(246, 244, 239, 0.14);
+      border-radius: 6px;
+      padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    .form-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(246, 244, 239, 0.78);
+    }
+
+    .form-label span.req {
+      color: var(--accent-lime);
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      background-color: rgba(246, 244, 239, 0.06);
+      border: 1px solid rgba(246, 244, 239, 0.18);
+      border-radius: 3px;
+      padding: 0.85rem 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--bg-primary);
+      outline: none;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .form-input::placeholder {
+      color: rgba(246, 244, 239, 0.38);
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--accent-lime);
+      background-color: rgba(246, 244, 239, 0.1);
+    }
+
+    .form-select option {
+      background-color: var(--accent-petrol-dark);
+      color: var(--bg-primary);
+    }
+
+    /* Radio Pill Group for Interesse */
+    .interest-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .interest-pill {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .interest-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .interest-pill span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 46px;
+      padding: 0.55rem 0.65rem;
+      font-size: 0.8rem;
+      line-height: 1.25;
+      border: 1px solid rgba(246, 244, 239, 0.18);
+      border-radius: 3px;
+      color: rgba(246, 244, 239, 0.82);
+      background-color: rgba(246, 244, 239, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    .interest-pill input:checked + span {
+      background-color: var(--accent-lime-dim);
+      border-color: var(--accent-lime);
+      color: var(--accent-lime);
+      font-weight: 500;
+    }
+
+    .form-error-msg {
+      font-size: 0.78rem;
+      color: #ffb4a2;
+      display: none;
+      margin-top: 0.25rem;
+    }
+
+    .form-error-msg.visible {
+      display: block;
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    /* Form Confirmation Box */
+    .form-confirmation {
+      display: none;
+      padding: 1.5rem 0;
+    }
+
+    .form-confirmation.active {
+      display: block;
+      animation: fadeUp 0.45s var(--ease-editorial);
+    }
+
+    .conf-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      background-color: var(--accent-lime);
+      padding: 0.28rem 0.65rem;
+      border-radius: 2px;
+      margin-bottom: 1.15rem;
+    }
+
+    .conf-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+    }
+
+    .conf-summary {
+      background-color: rgba(246, 244, 239, 0.06);
+      border: 1px solid rgba(246, 244, 239, 0.12);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0 1.5rem;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: rgba(246, 244, 239, 0.86);
+    }
+
+    /* ==========================================================================
+       12. DISCRETE MULTI-COLUMN FOOTER
+       ========================================================================== */
+    .footer {
+      background-color: var(--bg-primary);
+      padding-top: 4rem;
+      padding-bottom: 3rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .footer-col-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.86rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-petrol);
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       MODAL FOR PRESENTATION DOWNLOAD PREVIEW
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 17, 17, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline-strong);
+      border-radius: 6px;
+      padding: 2.25rem;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-close {
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--text-muted);
+      padding: 0.25rem;
+    }
+
+    .modal-close:hover {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL ANIMATIONS
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s var(--ease-editorial), transform 0.8s var(--ease-editorial);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .nav-links,
+      .nav-client-link {
+        display: none;
+      }
+
+      .hamburger-btn {
+        display: flex;
+      }
+
+      .hero-left,
+      .hero-right,
+      .pain-header,
+      .pain-list-wrap,
+      .auto-title-col,
+      .auto-copy-col,
+      .trajetoria-left,
+      .trajetoria-right,
+      .faq-left,
+      .faq-right,
+      .cta-left,
+      .cta-right {
+        grid-column: span 12;
+      }
+
+      .trajetoria-right {
+        padding-left: 0;
+      }
+
+      .portrait-frame {
+        max-width: 340px;
+      }
+
+      .frentes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .result-item:nth-child(2) {
+        border-right: none;
+        padding-right: 0;
+      }
+
+      .result-item:nth-child(3) {
+        padding-left: 0;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .result-item:nth-child(4) {
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .flow-steps,
+      .method-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem 1.75rem;
+      }
+
+      .flow-line-bg,
+      .flow-line-progress,
+      .method-grid::before {
+        display: none;
+      }
+
+      .footer-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-cta {
+        display: none;
+      }
+
+      .frentes-grid,
+      .results-grid,
+      .flow-steps,
+      .method-grid,
+      .education-grid,
+      .form-grid,
+      .interest-options,
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: span 1;
+      }
+
+      .result-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 2rem 0 !important;
+      }
+
+      .result-item:last-child {
+        border-bottom: none;
+      }
+
+      .career-row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+
+      .pain-item {
+        grid-template-columns: 44px 1fr;
+      }
+    }
+  
+    /* ---------- Serviços (portfólio) ---------- */
+    .section-soft { background-color: #efece4; }
+    .svc-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--border, rgba(17,17,17,.12)); border:1px solid rgba(17,17,17,.12); margin-top:3rem; }
+    .svc-card { background:#f6f4ef; padding:2rem; display:flex; flex-direction:column; gap:.9rem; min-height:260px; transition:background-color .3s ease; }
+    .svc-card:hover { background:#fff; }
+    .svc-wide { grid-column:span 2; }
+    .svc-featured { grid-column:span 2; grid-row:span 1; background:var(--accent-petrol); color:#f6f4ef; }
+    .svc-featured:hover { background:var(--accent-petrol-dark); }
+    .svc-top { display:flex; justify-content:space-between; align-items:center; }
+    .svc-index { font-size:.72rem; letter-spacing:.18em; color:#6b6b66; font-weight:600; }
+    .svc-featured .svc-index { color:var(--accent-lime); }
+    .svc-badge { font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; background:var(--accent-lime); color:#111; padding:.3rem .6rem; font-weight:600; }
+    .svc-title { font-family:var(--font-serif); font-weight:400; font-size:1.6rem; line-height:1.15; }
+    .svc-featured .svc-title { font-size:2.2rem; }
+    .svc-desc { font-size:.92rem; line-height:1.6; color:#55554f; flex:1; }
+    .svc-featured .svc-desc { color:rgba(246,244,239,.82); font-size:1rem; max-width:46ch; }
+    .svc-bottom { display:flex; justify-content:space-between; align-items:center; gap:1rem; border-top:1px solid rgba(17,17,17,.1); padding-top:1rem; }
+    .svc-featured .svc-bottom { border-color:rgba(246,244,239,.2); }
+    .svc-tag { font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-petrol); font-weight:600; }
+    .svc-featured .svc-tag { color:var(--accent-lime); }
+    .svc-link { font-size:.85rem; color:inherit; text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:2px; white-space:nowrap; }
+    /* ---------- Casos ---------- */
+    .case-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; margin-top:3rem; }
+    .case-card { border:1px dashed rgba(17,17,17,.25); padding:2rem; min-height:220px; display:flex; flex-direction:column; gap:1.25rem; }
+    .case-index { font-size:.72rem; letter-spacing:.18em; color:var(--accent-petrol); font-weight:600; }
+    .case-lines { display:flex; flex-direction:column; gap:.6rem; flex:1; }
+    .case-lines span { display:block; height:10px; background:rgba(17,17,17,.07); }
+    .case-lines span:nth-child(2){ width:80%; } .case-lines span:nth-child(3){ width:55%; }
+    .case-soon { font-family:var(--font-serif); font-size:1.15rem; color:#55554f; }
+    @media (max-width:1080px){ .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .svc-wide{grid-column:auto;} .case-grid{grid-template-columns:1fr 1fr;} }
+    @media (max-width:680px){ .svc-grid,.case-grid{grid-template-columns:1fr;} .svc-featured,.svc-wide{grid-column:auto;} .svc-featured .svc-title{font-size:1.8rem;} }
+
+    /* ---------- Ilustrações ---------- */
+    .illus-band { padding: 4.5rem 0 1rem; }
+    .illus-figure { margin:0; }
+    .illus-figure img { width:100%; height:auto; display:block; border:1px solid rgba(17,17,17,.1); }
+    .illus-figure figcaption { margin-top:1rem; font-size:.92rem; color:#55554f; max-width:60ch; }
+    .illus-figure figcaption .num { display:block; font-family:var(--font-serif); font-size:1.35rem; color:#111; margin-bottom:.25rem; }
+    .illus-dark { margin:3rem 0 3.5rem; }
+    .illus-dark img { border-color: rgba(246,244,239,.15); }
+    .svc-featured { flex-direction:row !important; gap:2rem; align-items:stretch; }
+    .svc-feat-text { display:flex; flex-direction:column; gap:.9rem; flex:1 1 55%; }
+    .svc-feat-img { flex:1 1 45%; background:#f6f4ef; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .svc-feat-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    @media (max-width:680px){ .svc-featured{flex-direction:column !important;} .svc-feat-img{min-height:180px;} .illus-band{padding:3rem 0 0;} }
+
+    /* ---------- Fotos do Luís ---------- */
+    .portrait-frame.has-photo { padding: 0; background: #0b2f2a; }
+    .portrait-frame.has-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .portrait-frame.has-photo::before { inset: 14px; border-color: rgba(246,244,239,.28); z-index: 1; }
+    .campo-figure { margin: 2rem 0 0; }
+    .campo-figure img { width: 100%; height: auto !important; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; display: block; border: 1px solid var(--border-hairline-strong); filter: saturate(.92); }
+    .campo-figure figcaption { margin-top: .6rem; font-size: .8rem; color: var(--text-muted); letter-spacing: .02em; }
+
+    .campo-frame { position: relative; background: #0b2f2a; }
+    .campo-frame::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(246,244,239,.32); pointer-events: none; z-index: 1; }
+    .campo-frame::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; background: var(--accent-lime); z-index: 1; }
+    .campo-figure img { border: 0 !important; filter: none !important; }
+    .portrait-frame.has-photo::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; background: var(--accent-lime); z-index: 1; }
+    .campo-figure figcaption { display: flex; gap: .6rem; align-items: baseline; border-top: 1px solid var(--border-hairline); padding-top: .75rem; margin-top: .9rem; }
+    .campo-tag { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-petrol); font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       01. STICKY MINIMALIST NAVBAR
+       ======================================================================== -->
+  <header class="navbar" id="top">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand-logo" aria-label="Luís Torres Consultoria">
+        <span class="mark" aria-hidden="true">LT</span>
+        <span class="words"><span class="name">Luís Torres</span>
+        <span class="sub">Consultoria</span></span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#abordagem">Abordagem</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#automacao">Automação</a></li>
+          <li><a href="#resultados">Resultados</a></li>
+          <li><a href="#trajetoria">Trajetória</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/painel" class="nav-client-link" title="Acesso restrito ao painel do cliente">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Área do cliente</span>
+        </a>
+        <a href="#contato" class="btn-primary nav-cta">Agendar conversa</a>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="#abordagem" class="mobile-nav-link">Abordagem</a></li>
+        <li><a href="#servicos" class="mobile-nav-link">Serviços</a></li>
+        <li><a href="#automacao" class="mobile-nav-link">Automação</a></li>
+        <li><a href="#resultados" class="mobile-nav-link">Resultados</a></li>
+        <li><a href="#trajetoria" class="mobile-nav-link">Trajetória</a></li>
+      </ul>
+      <div class="mobile-drawer-actions">
+        <a href="/painel" class="nav-client-link" style="justify-content: center; border-color: var(--border-hairline);">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Área do cliente</span>
+        </a>
+        <a href="#contato" class="btn-primary mobile-nav-link" style="width: 100%;">Agendar conversa</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         02. HERO SPLIT SECTION
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container grid-12">
+        <!-- Left 7 Columns -->
+        <div class="hero-left reveal">
+          <div>
+            <div class="hero-eyebrow">Consultoria comercial · FMCG e alimentos</div>
+            <h1 class="hero-title">
+              Da grande rede ao pequeno varejo: <em>estrutura comercial</em> que chega onde o cliente está.
+            </h1>
+          </div>
+
+          <div>
+            <p class="hero-credential">
+              Luís Torres · mais de 30 anos em bens de consumo e indústria de alimentos
+            </p>
+            <div class="hero-ctas">
+              <a href="#contato" class="btn-primary">Agende 30 minutos</a>
+              <button type="button" class="link-arrow" id="openPresentationBtn">
+                <span>Baixar apresentação</span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Live HTML/CSS Management Dashboard Card -->
+        <div class="hero-right reveal reveal-delay-2">
+          <div class="dashboard-card" role="region" aria-label="Simulação ilustrativa de painel de gestão comercial">
+            <div class="dash-header">
+              <div class="dash-title-group">
+                <div class="dash-window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="dash-title">Gestão Comercial &amp; Rotinas</span>
+              </div>
+              <span class="dash-badge-demo">Ilustrativo</span>
+            </div>
+
+            <div class="dash-modules">
+              <!-- Module 1: Positivação por Região Bar Chart -->
+              <div class="dash-panel">
+                <div class="dash-panel-head">
+                  <span class="dash-panel-label">Positivação por região</span>
+                  <span class="dash-panel-meta">Cobertura ativa</span>
+                </div>
+                <div class="bar-chart" aria-hidden="true">
+                  <div class="bar-col">
+                    <div class="bar-track"><div class="bar-fill" style="height: 84%;"></div></div>
+                    <span class="bar-region">SUL</span>
+                  </div>
+                  <div class="bar-col">
+                    <div class="bar-track"><div class="bar-fill" style="height: 92%;"></div></div>
+                    <span class="bar-region">SUD</span>
+                  </div>
+                  <div class="bar-col">
+                    <div class="bar-track"><div class="bar-fill" style="height: 76%;"></div></div>
+                    <span class="bar-region">C-O</span>
+                  </div>
+                  <div class="bar-col">
+                    <div class="bar-track"><div class="bar-fill" style="height: 81%;"></div></div>
+                    <span class="bar-region">N-E</span>
+                  </div>
+                  <div class="bar-col">
+                    <div class="bar-track"><div class="bar-fill" style="height: 68%;"></div></div>
+                    <span class="bar-region">NOR</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Module 2: Ruptura Falling Trend -->
+              <div class="dash-panel">
+                <div class="dash-panel-head" style="margin-bottom: 0.45rem;">
+                  <span class="dash-panel-label">Indicador de ruptura</span>
+                  <span class="dash-panel-meta">Em queda</span>
+                </div>
+                <div class="ruptura-row">
+                  <div class="ruptura-status">
+                    <div class="ruptura-main">
+                      <span class="ruptura-arrow" aria-hidden="true">↘</span>
+                      <span>Ruptura em retração</span>
+                    </div>
+                    <span class="ruptura-sub">Monitoramento contínuo por PDV e canal</span>
+                  </div>
+                  <svg class="sparkline-svg" viewBox="0 0 120 38" aria-hidden="true">
+                    <path class="sparkline-path" d="M2 6 L28 11 L52 9 L78 21 L98 25 L118 34" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Module 3: 3 Active Automations -->
+              <div class="dash-panel">
+                <div class="dash-panel-head">
+                  <span class="dash-panel-label">Automações em operação</span>
+                  <span class="dash-panel-meta">3 ativas</span>
+                </div>
+                <div class="auto-list">
+                  <div class="auto-item">
+                    <div class="auto-item-left">
+                      <span class="pulse-dot" aria-hidden="true"></span>
+                      <span>Follow-up de pedidos</span>
+                    </div>
+                    <span class="auto-state">Rodando</span>
+                  </div>
+                  <div class="auto-item">
+                    <div class="auto-item-left">
+                      <span class="pulse-dot" aria-hidden="true"></span>
+                      <span>Alerta de ruptura</span>
+                    </div>
+                    <span class="auto-state">Rodando</span>
+                  </div>
+                  <div class="auto-item">
+                    <div class="auto-item-left">
+                      <span class="pulse-dot" aria-hidden="true"></span>
+                      <span>Relatório semanal da equipe</span>
+                    </div>
+                    <span class="auto-state">Rodando</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-footer-note">
+              <span>* Painel meramente ilustrativo de acompanhamento operacional.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03. INFINITE MARQUEE STRIP
+         ====================================================================== -->
+    <div class="marquee-strip" aria-label="Canais de atendimento">
+      <div class="marquee-track">
+        <span class="marquee-item">Grandes Redes</span>
+        <span class="marquee-item">Varejo</span>
+        <span class="marquee-item">Atacado</span>
+        <span class="marquee-item">Cash &amp; Carry</span>
+        <span class="marquee-item">Distribuidores</span>
+        <span class="marquee-item">E-commerce</span>
+        <span class="marquee-item">Televendas</span>
+      </div>
+      <div class="marquee-track" aria-hidden="true">
+        <span class="marquee-item">Grandes Redes</span>
+        <span class="marquee-item">Varejo</span>
+        <span class="marquee-item">Atacado</span>
+        <span class="marquee-item">Cash &amp; Carry</span>
+        <span class="marquee-item">Distribuidores</span>
+        <span class="marquee-item">E-commerce</span>
+        <span class="marquee-item">Televendas</span>
+      </div>
+    </div>
+    <section class="illus-band">
+      <div class="container">
+        <figure class="illus-figure reveal">
+          <img src="/img/rede-varejo.webp" alt="Ilustração: rotas saindo de um grande centro de distribuição até pequenos mercados de bairro" loading="lazy" width="1600" height="900" />
+          <figcaption><span class="num">Da grande rede ao pequeno varejo</span> Uma estrutura comercial que leva a marca do centro de distribuição até a gôndola do mercado de bairro.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04. SECTION 01 — VOCÊ SE RECONHECE?
+         ====================================================================== -->
+    <section class="section-pad" id="abordagem">
+      <div class="container grid-12">
+        <div class="pain-header reveal">
+          <div class="section-eyebrow">
+            <span class="num">01 —</span>
+            <span>Você se reconhece?</span>
+          </div>
+          <h2 class="display-title">
+            Sua equipe vende, mas algo trava o crescimento
+          </h2>
+        </div>
+
+        <div class="pain-list-wrap reveal reveal-delay-1">
+          <ol class="pain-list">
+            <li class="pain-item">
+              <span class="pain-num">01.</span>
+              <span class="pain-text">O cliente se sente distante da sua empresa</span>
+            </li>
+            <li class="pain-item">
+              <span class="pain-num">02.</span>
+              <span class="pain-text">As áreas de atuação são grandes demais para dar foco</span>
+            </li>
+            <li class="pain-item">
+              <span class="pain-num">03.</span>
+              <span class="pain-text">As grandes redes pedem uma estrutura que ainda não existe</span>
+            </li>
+            <li class="pain-item">
+              <span class="pain-num">04.</span>
+              <span class="pain-text">O pequeno varejo, de 1 a 5 checkouts, fica sem atendimento</span>
+            </li>
+            <li class="pain-item">
+              <span class="pain-num">05.</span>
+              <span class="pain-text">A equipe comercial cresceu sem uma estrutura pensada</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         SECTION 02 — SERVIÇOS (portfólio)
+         ====================================================================== -->
+    <section class="section-pad section-soft" id="servicos">
+      <div class="container">
+        <div class="frentes-top reveal">
+          <div>
+            <div class="section-eyebrow">
+              <span class="num">02 —</span>
+              <span>Serviços</span>
+            </div>
+            <h2 class="display-title">Do diagnóstico ao painel: um portfólio para cada momento da sua empresa</h2>
+          </div>
+        </div>
+        <div class="svc-grid reveal reveal-delay-1">
+          <article class="svc-card svc-featured"><div class="svc-feat-text">
+            <div class="svc-top"><span class="svc-index">01</span><span class="svc-badge">Comece por aqui</span></div>
+            <h3 class="svc-title">Diagnóstico Comercial</h3>
+            <p class="svc-desc">Análise de equipe, território, clientes e indicadores, com relatório de oportunidades e estimativa de ganho em prazo fechado.</p>
+            <div class="svc-bottom"><span class="svc-tag">Preço fixo · prazo fechado</span><a href="#contato" class="svc-link" data-interesse="Diagnóstico Comercial">Saber mais →</a></div>
+          </div><div class="svc-feat-img"><img src="/img/diagnostico.webp" alt="Ilustração: prancheta com mapa de territórios, lupa, organograma e gráficos" loading="lazy" /></div></article>
+          <article class="svc-card">
+            <div class="svc-top"><span class="svc-index">02</span></div>
+            <h3 class="svc-title">Estruturação Comercial</h3>
+            <p class="svc-desc">As seis frentes: equipe, territórios, atendimento, key accounts e pequeno varejo, do desenho à implantação.</p>
+            <div class="svc-bottom"><span class="svc-tag">Projeto</span><a href="#contato" class="svc-link" data-interesse="Estruturação Comercial">Saber mais →</a></div>
+          </article>
+          <article class="svc-card">
+            <div class="svc-top"><span class="svc-index">03</span></div>
+            <h3 class="svc-title">Playbook Comercial</h3>
+            <p class="svc-desc">Funções, rotinas, funil, critérios de qualificação e indicadores documentados para a equipe seguir.</p>
+            <div class="svc-bottom"><span class="svc-tag">Projeto ou avulso</span><a href="#contato" class="svc-link" data-interesse="Playbook Comercial">Saber mais →</a></div>
+          </article>
+          <article class="svc-card">
+            <div class="svc-top"><span class="svc-index">04</span></div>
+            <h3 class="svc-title">Treinamento de Lideranças</h3>
+            <p class="svc-desc">Desenvolvimento de gerentes e supervisores, rituais de gestão e acompanhamento de metas.</p>
+            <div class="svc-bottom"><span class="svc-tag">Mensal ou por turma</span><a href="#contato" class="svc-link" data-interesse="Treinamento de Lideranças">Saber mais →</a></div>
+          </article>
+          <article class="svc-card">
+            <div class="svc-top"><span class="svc-index">05</span></div>
+            <h3 class="svc-title">Eficiência da Verba de Trade</h3>
+            <p class="svc-desc">Retorno das verbas e ações de trade, lançamentos e execução no ponto de venda.</p>
+            <div class="svc-bottom"><span class="svc-tag">Projeto</span><a href="#contato" class="svc-link" data-interesse="Eficiência da Verba de Trade">Saber mais →</a></div>
+          </article>
+          <article class="svc-card">
+            <div class="svc-top"><span class="svc-index">06</span></div>
+            <h3 class="svc-title">Automação e Redução de Custos</h3>
+            <p class="svc-desc">Mapear, automatizar, medir e dividir o ganho, sem investimento inicial, para empresas acima de R$ 5 milhões.</p>
+            <div class="svc-bottom"><span class="svc-tag">20% do que reduzir</span><a href="#contato" class="svc-link" data-interesse="Automação e Redução de Custos">Saber mais →</a></div>
+          </article>
+          <article class="svc-card svc-wide">
+            <div class="svc-top"><span class="svc-index">07</span></div>
+            <h3 class="svc-title">Painel Comercial por Assinatura</h3>
+            <p class="svc-desc">Painel com CRM e indicadores de vendas, cobertura e ruptura liberado para sua equipe após o projeto.</p>
+            <div class="svc-bottom"><span class="svc-tag">Mensalidade</span><a href="#contato" class="svc-link" data-interesse="Painel Comercial por Assinatura">Saber mais →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05. SECTION 02 — SEIS FRENTES DE TRABALHO
+         ====================================================================== -->
+    <section class="section-pad" id="frentes">
+      <div class="container">
+        <div class="frentes-top reveal">
+          <div>
+            <div class="section-eyebrow">
+              <span class="num">03 —</span>
+              <span>Frentes de trabalho</span>
+            </div>
+            <h2 class="display-title">Arquitetura comercial por frente de atuação</h2>
+          </div>
+        </div>
+
+        <div class="frentes-grid reveal reveal-delay-1">
+          <!-- Card 1 -->
+          <article class="frente-card">
+            <div class="frente-top-meta">
+              <span class="frente-index">FRENTE 01</span>
+              <span class="frente-icon" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <h3 class="frente-title">Estruturação de equipe</h3>
+              <p class="frente-desc">
+                Funções, metas e indicadores claros; já reestruturei uma equipe comercial com mais de 500 profissionais.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="frente-card">
+            <div class="frente-top-meta">
+              <span class="frente-index">FRENTE 02</span>
+              <span class="frente-icon" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <h3 class="frente-title">Divisão de áreas</h3>
+              <p class="frente-desc">
+                Regiões e territórios redefinidos para cada equipe saber onde atuar e o que entregar.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="frente-card">
+            <div class="frente-top-meta">
+              <span class="frente-index">FRENTE 03</span>
+              <span class="frente-icon" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <h3 class="frente-title">Atendimento mais próximo</h3>
+              <p class="frente-desc">
+                Presença em mais cidades e clientes a curto prazo de deslocamento.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="frente-card">
+            <div class="frente-top-meta">
+              <span class="frente-index">FRENTE 04</span>
+              <span class="frente-icon" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <h3 class="frente-title">Áreas menores, mais foco</h3>
+              <p class="frente-desc">
+                Quanto menor o território, maior a frequência e o resultado por visita.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="frente-card">
+            <div class="frente-top-meta">
+              <span class="frente-index">FRENTE 05</span>
+              <span class="frente-icon" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <h3 class="frente-title">Grandes redes e Key Accounts</h3>
+              <p class="frente-desc">
+                Negociação estratégica e integração com Produção, Logística e Financeiro.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="frente-card">
+            <div class="frente-top-meta">
+              <span class="frente-index">FRENTE 06</span>
+              <span class="frente-icon" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <h3 class="frente-title">Pequeno varejo</h3>
+              <p class="frente-desc">
+                Cobertura de 1 a 5 checkouts, onde a marca ganha distribuição e participação.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         06. SECTION 03 — AUTOMAÇÃO E REDUÇÃO DE CUSTOS (DARK PETROL)
+         ====================================================================== -->
+    <section class="section-pad section-dark" id="automacao">
+      <div class="container">
+        <div class="grid-12 auto-intro-grid reveal">
+          <div class="auto-title-col">
+            <div class="section-eyebrow">
+              <span class="num">04 —</span>
+              <span>Automação e redução de custos</span>
+            </div>
+            <h2 class="display-title">
+              Você só paga sobre o que economizar.
+            </h2>
+          </div>
+          <div class="auto-copy-col">
+            <p class="auto-lead">
+              Para empresas com faturamento acima de <span class="auto-highlight">R$ 5 milhões</span>, mapeamos processos, automatizamos rotinas e reduzimos custos; <span class="auto-highlight">sem investimento inicial</span>; a remuneração é <span class="auto-highlight">20% do valor efetivamente reduzido</span>.
+            </p>
+          </div>
+        </div>
+
+        <figure class="illus-figure illus-dark reveal">
+          <img src="/img/automacao.webp" alt="Ilustração: documentos e pedidos passando por um fluxo automatizado até um painel com custos em queda" loading="lazy" width="1600" height="900" />
+        </figure>
+
+        <!-- 4-Step Connected Horizontal Flow -->
+        <div class="flow-wrapper reveal" id="automationFlow">
+          <div class="flow-line-bg" aria-hidden="true"></div>
+          <div class="flow-line-progress" aria-hidden="true"></div>
+
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-node">01</div>
+              <h3 class="flow-step-title">Mapear</h3>
+              <p class="flow-step-desc">Levantamento detalhado de processos comerciais, operacionais e custos recorrentes.</p>
+            </div>
+
+            <div class="flow-step">
+              <div class="flow-node">02</div>
+              <h3 class="flow-step-title">Automatizar</h3>
+              <p class="flow-step-desc">Implantação de rotinas automatizadas para eliminar retrabalho e falhas operacionais.</p>
+            </div>
+
+            <div class="flow-step">
+              <div class="flow-node">03</div>
+              <h3 class="flow-step-title">Medir</h3>
+              <p class="flow-step-desc">Apuração objetiva da redução de custo obtida na operação após a implantação.</p>
+            </div>
+
+            <div class="flow-step">
+              <div class="flow-node">04</div>
+              <h3 class="flow-step-title">Dividir o ganho</h3>
+              <p class="flow-step-desc">Remuneração correspondente a 20% do valor efetivamente reduzido, sem aporte inicial.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="auto-cta-bar reveal">
+          <span class="auto-condition-note">Modelo exclusivo para operações com faturamento anual acima de R$ 5 milhões.</span>
+          <a href="#contato" class="btn-lime" id="diagnosticCtaBtn">
+            <span>Quero um diagnóstico de custos</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         07. SECTION 04 — RESULTADOS (ANIMATED COUNTERS)
+         ====================================================================== -->
+    <section class="section-pad" id="resultados">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-eyebrow">
+            <span class="num">05 —</span>
+            <span>Resultados</span>
+          </div>
+          <h2 class="display-title">Histórico construído em operações reais</h2>
+        </div>
+
+        <div class="results-grid reveal reveal-delay-1" id="resultsGrid">
+          <!-- Stat 1 -->
+          <div class="result-item">
+            <div class="result-number" data-counter="double">Mais de 2x</div>
+            <p class="result-caption">
+              Crescimento da operação comercial nacional de uma indústria de alimentos, de centenas de milhões para mais de R$ 1 bilhão
+            </p>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="result-item">
+            <div class="result-number" data-counter="percent">+15%</div>
+            <p class="result-caption">
+              Em volume entre 2023 e 2026, com ganho de share em derivados de tomate e goiabada
+            </p>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="result-item">
+            <div class="result-number" data-counter="team">1.200</div>
+            <p class="result-caption">
+              Colaboradores liderados (faixa de 500 a 1.200)
+            </p>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="result-item">
+            <div class="result-number" data-counter="years">30+</div>
+            <p class="result-caption">
+              Anos, de promotor de vendas a diretor
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 06 — CASOS DE CLIENTES
+         ====================================================================== -->
+    <section class="section-pad" id="casos">
+      <div class="container">
+        <div class="frentes-top reveal">
+          <div>
+            <div class="section-eyebrow">
+              <span class="num">06 —</span>
+              <span>Casos de clientes</span>
+            </div>
+            <h2 class="display-title">Resultados que vamos contar aqui</h2>
+          </div>
+        </div>
+        <div class="case-grid reveal reveal-delay-1">
+          <article class="case-card">
+            <span class="case-index">CASO 01</span>
+            <div class="case-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="case-soon">Em breve — primeiros projetos em andamento</p>
+          </article>
+          <article class="case-card">
+            <span class="case-index">CASO 02</span>
+            <div class="case-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="case-soon">Em breve — primeiros projetos em andamento</p>
+          </article>
+          <article class="case-card">
+            <span class="case-index">CASO 03</span>
+            <div class="case-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="case-soon">Em breve — primeiros projetos em andamento</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         08. SECTION 05 — COMO TRABALHO
+         ====================================================================== -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-eyebrow">
+            <span class="num">07 —</span>
+            <span>Como trabalho</span>
+          </div>
+          <h2 class="display-title">Do diagnóstico à execução junto à equipe</h2>
+        </div>
+
+        <div class="method-timeline reveal reveal-delay-1">
+          <div class="method-grid">
+            <div class="method-col">
+              <span class="method-dot" aria-hidden="true"></span>
+              <span class="method-step-num">Etapa 01</span>
+              <h3 class="method-title">Diagnóstico</h3>
+              <p class="method-desc">Equipe, território, clientes e indicadores</p>
+            </div>
+
+            <div class="method-col">
+              <span class="method-dot" aria-hidden="true"></span>
+              <span class="method-step-num">Etapa 02</span>
+              <h3 class="method-title">Desenho</h3>
+              <p class="method-desc">Estrutura de equipe, áreas e modelo de atendimento</p>
+            </div>
+
+            <div class="method-col">
+              <span class="method-dot" aria-hidden="true"></span>
+              <span class="method-step-num">Etapa 03</span>
+              <h3 class="method-title">Implantação</h3>
+              <p class="method-desc">Execução junto à sua equipe</p>
+            </div>
+
+            <div class="method-col">
+              <span class="method-dot" aria-hidden="true"></span>
+              <span class="method-step-num">Etapa 04</span>
+              <h3 class="method-title">Acompanhamento</h3>
+              <p class="method-desc">Indicadores, ajustes e resultados</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         09. SECTION 06 — TRAJETÓRIA & FORMAÇÃO
+         ====================================================================== -->
+    <section class="section-pad" id="trajetoria">
+      <div class="container grid-12">
+        <!-- Left 4 Columns: Architectural Portrait Frame -->
+        <div class="trajetoria-left reveal">
+          <div class="portrait-frame has-photo">
+            <img src="/img/luis-retrato.webp" alt="Luís Torres, consultor comercial em FMCG e alimentos" width="1000" height="1250" loading="lazy" />
+          </div>
+          <div class="portrait-caption">
+            <span>Luís Torres</span>
+            <span class="role-tag">Consultor · 30+ anos em FMCG</span>
+          </div>
+          <figure class="campo-figure">
+            <div class="campo-frame"><img src="/img/luis-campo.webp" alt="Luís Torres em palestra para equipe comercial" width="676" height="844" loading="lazy" /></div>
+            <figcaption><span class="campo-tag">Em campo</span> Palestra e alinhamento com equipe comercial em convenção de vendas.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Right 8 Columns: Timeline + Formação -->
+        <div class="trajetoria-right reveal reveal-delay-1">
+          <div class="section-eyebrow">
+            <span class="num">08 —</span>
+            <span>Trajetória</span>
+          </div>
+          <h2 class="display-title">Mais de três décadas no campo e na diretoria</h2>
+
+          <div class="career-timeline">
+            <div class="career-row">
+              <span class="career-period">dez/2023 – atual</span>
+              <span class="career-role">Diretor Comercial, Marketing e Operações · indústria de alimentos</span>
+            </div>
+            <div class="career-row">
+              <span class="career-period">jan/2018 – nov/2023</span>
+              <span class="career-role">Diretor Comercial · indústria de alimentos de abrangência nacional</span>
+            </div>
+            <div class="career-row">
+              <span class="career-period">out/2006 – jan/2018</span>
+              <span class="career-role">Gerente Regional, iniciando como Gerente de Área</span>
+            </div>
+            <div class="career-row">
+              <span class="career-period">jul/2005 – out/2006</span>
+              <span class="career-role">Gestor de Grandes Contas · atacado e varejo</span>
+            </div>
+            <div class="career-row">
+              <span class="career-period">out/1996 – jul/2005</span>
+              <span class="career-role">De Promotor a Supervisor de Vendas · multinacional de alimentos</span>
+            </div>
+          </div>
+
+          <div class="education-block">
+            <h3 class="education-heading">Formação</h3>
+            <div class="education-grid">
+              <div class="edu-item">MBA em Governança Corporativa (2023)</div>
+              <div class="edu-item">MBA Executivo em Marketing e Gestão de Equipes (2021)</div>
+              <div class="edu-item">Gestão de Marketing (2013)</div>
+              <div class="edu-item">Direito (1994)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. SECTION 07 — PERGUNTAS FREQUENTES (ACCORDION)
+         ====================================================================== -->
+    <section class="section-pad">
+      <div class="container grid-12">
+        <div class="faq-left reveal">
+          <div class="section-eyebrow">
+            <span class="num">09 —</span>
+            <span>Perguntas frequentes</span>
+          </div>
+          <h2 class="display-title">Esclarecimentos sobre o formato de trabalho</h2>
+        </div>
+
+        <div class="faq-right reveal reveal-delay-1">
+          <div class="accordion" id="faqAccordion">
+            <!-- Q1 -->
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Como funciona a conversa de 30 minutos?</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-body">
+                  É uma reunião objetiva para entender a atual estrutura comercial da sua empresa, os desafios de atendimento por canal ou território e avaliar se há aderência para um diagnóstico.
+                </div>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Quanto custa a consultoria?</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-body">
+                  O investimento depende do escopo do projeto, do porte da equipe comercial e da abrangência geográfica. Após a conversa inicial de 30 minutos, apresentamos uma proposta clara conforme a necessidade.
+                </div>
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Como funciona o modelo de 20% sobre a redução?</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-body">
+                  Válido para empresas com faturamento acima de R$ 5 milhões: não há investimento inicial. Mapeamos processos, automatizamos rotinas, medimos a economia real gerada e recebemos 20% sobre o valor efetivamente reduzido.
+                </div>
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>Atende quais regiões?</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-body">
+                  Atendimento em todo o Brasil, combinando atuação presencial junto à liderança e à equipe de campo com acompanhamento remoto contínuo.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         11. FINAL CTA & FORM SECTION (DARK PETROL)
+         ====================================================================== -->
+    <section class="section-pad section-dark" id="contato">
+      <div class="container grid-12">
+        <div class="cta-left reveal">
+          <div>
+            <div class="section-eyebrow">
+              <span class="num">Contato —</span>
+              <span>Próximo passo</span>
+            </div>
+            <h2 class="cta-heading">Como está a estrutura comercial da sua empresa?</h2>
+            <p class="cta-sub">
+              Preencha os dados ao lado para agendarmos uma conversa direta de 30 minutos sobre estrutura comercial, cobertura de canais ou automação de rotinas.
+            </p>
+          </div>
+
+          <div class="cta-direct-meta">
+            <span>Luís Torres Consultoria</span>
+            <span>luistorresconsultoria.com.br</span>
+          </div>
+        </div>
+
+        <div class="cta-right reveal reveal-delay-1">
+          <div class="lead-form-card">
+            <form id="leadForm" novalidate><input type="text" name="site" id="inputSite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+              <div class="form-grid">
+                <!-- Nome -->
+                <div class="form-group">
+                  <label for="inputNome" class="form-label">Nome <span class="req">*</span></label>
+                  <input type="text" id="inputNome" name="nome" class="form-input" placeholder="Seu nome completo" required />
+                  <span class="form-error-msg" id="errNome">Informe seu nome.</span>
+                </div>
+
+                <!-- Empresa -->
+                <div class="form-group">
+                  <label for="inputEmpresa" class="form-label">Empresa <span class="req">*</span></label>
+                  <input type="text" id="inputEmpresa" name="empresa" class="form-input" placeholder="Nome da indústria ou empresa" required />
+                  <span class="form-error-msg" id="errEmpresa">Informe o nome da empresa.</span>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="form-group">
+                  <label for="inputWhatsapp" class="form-label">WhatsApp <span class="req">*</span></label>
+                  <input type="tel" id="inputWhatsapp" name="whatsapp" class="form-input" placeholder="(00) 00000-0000" maxlength="15" required />
+                  <span class="form-error-msg" id="errWhatsapp">Informe um número de WhatsApp válido.</span>
+                </div>
+
+                <!-- Faturamento Anual -->
+                <div class="form-group">
+                  <label for="selectFaturamento" class="form-label">Faturamento anual <span class="req">*</span></label>
+                  <select id="selectFaturamento" name="faturamento" class="form-select" required>
+                    <option value="" disabled selected>Selecione a faixa</option>
+                    <option value="Até R$ 5 mi">Até R$ 5 mi</option>
+                    <option value="R$ 5–50 mi">R$ 5–50 mi</option>
+                    <option value="R$ 50–300 mi">R$ 50–300 mi</option>
+                    <option value="Acima de R$ 300 mi">Acima de R$ 300 mi</option>
+                  </select>
+                  <span class="form-error-msg" id="errFaturamento">Selecione a faixa de faturamento.</span>
+                </div>
+
+                <!-- Interesse -->
+                <div class="form-group full">
+                  <span class="form-label">Interesse <span class="req">*</span></span>
+                  <select id="selectInteresse" name="interesse" class="form-select" required><option value="" selected disabled>Selecione o serviço</option><option value="Diagnóstico Comercial">Diagnóstico Comercial</option><option value="Estruturação Comercial">Estruturação Comercial</option><option value="Playbook Comercial">Playbook Comercial</option><option value="Treinamento de Lideranças">Treinamento de Lideranças</option><option value="Eficiência da Verba de Trade">Eficiência da Verba de Trade</option><option value="Automação e Redução de Custos">Automação e Redução de Custos</option><option value="Painel Comercial por Assinatura">Painel Comercial por Assinatura</option><option value="Ainda não sei">Ainda não sei</option></select>
+                </div>
+
+                <!-- Submit -->
+                <div class="form-group full">
+                  <button type="submit" class="btn-lime form-submit-btn">
+                    <span>Agendar conversa de 30 min</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Confirmation State -->
+            <div class="form-confirmation" id="formConfirmation" role="status" aria-live="polite">
+              <span class="conf-badge">Solicitação registrada</span>
+              <h3 class="conf-title">Recebemos seus dados.</h3>
+              <p style="font-size: 0.92rem; color: rgba(246, 244, 239, 0.8);">
+                Entraremos em contato pelo WhatsApp informado para confirmar o horário da conversa de 30 minutos.
+              </p>
+              <div class="conf-summary" id="confSummaryText"></div>
+              <button type="button" class="link-arrow" style="color: var(--accent-lime); border-color: rgba(215, 243, 107, 0.4);" id="resetFormBtn">
+                <span>Enviar outro contato</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       12. DISCRETE MULTI-COLUMN FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="brand-logo" style="margin-bottom: 1rem;">
+            <span class="mark" aria-hidden="true">LT</span>
+            <span class="words"><span class="name">Luís Torres</span>
+            <span class="sub">Consultoria</span></span>
+          </a>
+          <p style="font-size: 0.86rem; max-width: 300px; color: var(--text-muted); line-height: 1.6;">
+            Consultoria comercial e automatizações para indústrias de alimentos e bens de consumo (FMCG).
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="#abordagem">Abordagem</a></li>
+            <li><a href="#servicos">Serviços</a></li><li><a href="#frentes">Frentes de trabalho</a></li>
+            <li><a href="#automacao">Automação e custos</a></li>
+            <li><a href="#resultados">Resultados</a></li>
+            <li><a href="#trajetoria">Trajetória</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Serviços</h4>
+          <ul class="footer-links"><li><a href="#servicos">Diagnóstico Comercial</a></li><li><a href="#servicos">Estruturação Comercial</a></li><li><a href="#servicos">Playbook Comercial</a></li><li><a href="#servicos">Treinamento de Lideranças</a></li><li><a href="#servicos">Eficiência da Verba de Trade</a></li><li><a href="#servicos">Automação e Redução de Custos</a></li><li><a href="#servicos">Painel Comercial por Assinatura</a></li></ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Acesso</h4>
+          <ul class="footer-links">
+            <li><a href="#contato">Agendar conversa de 30 min</a></li>
+            <li><a href="/painel">Área do cliente</a></li>
+            <li><span style="color: var(--text-muted);">luistorresconsultoria.com.br</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> Luís Torres Consultoria. Todos os direitos reservados.</span>
+        <span>luistorresconsultoria.com.br</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PRESENTATION SUMMARY MODAL (FOR "BAIXAR APRESENTAÇÃO →")
+       ======================================================================== -->
+  <div class="modal-backdrop" id="presentationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="section-eyebrow" style="margin-bottom: 0.5rem;">Material Institucional</span>
+          <h3 id="modalTitle" style="font-family: var(--font-serif); font-size: 1.65rem; font-weight: 400;">
+            Apresentação Executiva
+          </h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Fechar janela">×</button>
+      </div>
+      <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">
+        Resumo institucional com as seis frentes de estruturação comercial, metodologia de trabalho, trajetória de Luís Torres e o modelo de automação e redução de custos.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end;">
+        <a class="btn-primary" href="/apresentacao-luis-torres.pdf" download id="downloadSummaryFileBtn">
+          <span>Baixar apresentação (PDF)</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a href="#contato" class="link-arrow" id="modalGoContactBtn" style="padding: 0.75rem 0.5rem;">
+          <span>Agendar conversa de 30 min</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       EMBEDDED JAVASCRIPT (INTERACTIVITY, OBSERVERS, COUNTERS, MASK)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Set current year in footer
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      /* ----------------------------------------------------------------------
+         1. MOBILE HAMBURGER MENU
+         ---------------------------------------------------------------------- */
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (hamburgerBtn && mobileDrawer) {
+        hamburgerBtn.addEventListener('click', function () {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          hamburgerBtn.classList.toggle('open', isOpen);
+          hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.classList.remove('open');
+            hamburgerBtn.classList.remove('open');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         2. INTERSECTION OBSERVER (SCROLL REVEALS & AUTOMATION FLOW LINE)
+         ---------------------------------------------------------------------- */
+      const revealElements = document.querySelectorAll('.reveal');
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        revealElements.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        revealElements.forEach(function (el) {
+          el.classList.add('in-view');
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. ANIMATED NUMBER COUNTERS IN SECTION 04 (RESULTADOS)
+         ---------------------------------------------------------------------- */
+      const resultsGrid = document.getElementById('resultsGrid');
+      let countersStarted = false;
+
+      function animateValue(el, start, end, duration, formatter) {
+        const startTime = performance.now();
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out cubic
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = start + (end - start) * eased;
+          el.textContent = formatter(current, progress === 1);
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function startCounters() {
+        if (countersStarted) return;
+        countersStarted = true;
+
+        const doubleEl = document.querySelector('[data-counter="double"]');
+        const percentEl = document.querySelector('[data-counter="percent"]');
+        const teamEl = document.querySelector('[data-counter="team"]');
+        const yearsEl = document.querySelector('[data-counter="years"]');
+
+        if (doubleEl) {
+          animateValue(doubleEl, 1, 2, 1300, function (val, done) {
+            return done ? 'Mais de 2x' : 'Mais de ' + val.toFixed(1).replace('.', ',') + 'x';
+          });
+        }
+
+        if (percentEl) {
+          animateValue(percentEl, 0, 15, 1400, function (val) {
+            return '+' + Math.round(val) + '%';
+          });
+        }
+
+        if (teamEl) {
+          animateValue(teamEl, 500, 1200, 1500, function (val) {
+            return Math.round(val).toLocaleString('pt-BR');
+          });
+        }
+
+        if (yearsEl) {
+          animateValue(yearsEl, 1, 30, 1400, function (val) {
+            return Math.round(val) + '+';
+          });
+        }
+      }
+
+      if (resultsGrid && 'IntersectionObserver' in window) {
+        const counterObserver = new IntersectionObserver(
+          function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                startCounters();
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+        counterObserver.observe(resultsGrid);
+      } else {
+        startCounters();
+      }
+
+      /* ----------------------------------------------------------------------
+         4. ACCORDION (SECTION 07 — PERGUNTAS FREQUENTES)
+         ---------------------------------------------------------------------- */
+      const accordionItems = document.querySelectorAll('.accordion-item');
+
+      accordionItems.forEach(function (item) {
+        const trigger = item.querySelector('.accordion-trigger');
+        const content = item.querySelector('.accordion-content');
+
+        trigger.addEventListener('click', function () {
+          const isOpen = item.classList.contains('active');
+
+          // Close all items
+          accordionItems.forEach(function (other) {
+            other.classList.remove('active');
+            other.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+            other.querySelector('.accordion-content').style.maxHeight = null;
+          });
+
+          // Open clicked if it was closed
+          if (!isOpen) {
+            item.classList.add('active');
+            trigger.setAttribute('aria-expanded', 'true');
+            content.style.maxHeight = content.scrollHeight + 'px';
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. PRE-SELECT AUTOMATION IN FORM WHEN CLICKING COST DIAGNOSTIC CTA
+         ---------------------------------------------------------------------- */
+      const diagnosticCtaBtn = document.getElementById('diagnosticCtaBtn');
+      if (diagnosticCtaBtn) {
+        diagnosticCtaBtn.addEventListener('click', function () {
+          document.getElementById('selectInteresse').value = 'Automação e Redução de Custos';
+        });
+      }
+
+      document.querySelectorAll('.svc-link').forEach(function (l) {
+        l.addEventListener('click', function () {
+          const sel = document.getElementById('selectInteresse');
+          if (sel) sel.value = l.dataset.interesse;
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. WHATSAPP PHONE MASK & LEAD FORM VALIDATION
+         ---------------------------------------------------------------------- */
+      const whatsappInput = document.getElementById('inputWhatsapp');
+
+      function applyPhoneMask(value) {
+        const digits = value.replace(/\D/g, '').slice(0, 11);
+        if (digits.length === 0) return '';
+        if (digits.length <= 2) return '(' + digits;
+        if (digits.length <= 6) return '(' + digits.slice(0, 2) + ') ' + digits.slice(2);
+        if (digits.length <= 10) {
+          return '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 6) + '-' + digits.slice(6);
+        }
+        return '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 7) + '-' + digits.slice(7);
+      }
+
+      if (whatsappInput) {
+        whatsappInput.addEventListener('input', function (e) {
+          e.target.value = applyPhoneMask(e.target.value);
+        });
+      }
+
+      const leadForm = document.getElementById('leadForm');
+      const formConfirmation = document.getElementById('formConfirmation');
+      const confSummaryText = document.getElementById('confSummaryText');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      if (leadForm) {
+        leadForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const nome = document.getElementById('inputNome').value.trim();
+          const empresa = document.getElementById('inputEmpresa').value.trim();
+          const whatsapp = whatsappInput.value.trim();
+          const whatsappDigits = whatsapp.replace(/\D/g, '');
+          const faturamento = document.getElementById('selectFaturamento').value;
+          const interesse = document.getElementById('selectInteresse').value || 'Ainda não sei';
+
+          let isValid = true;
+
+          // Validate Nome
+          const errNome = document.getElementById('errNome');
+          if (!nome) {
+            errNome.classList.add('visible');
+            isValid = false;
+          } else {
+            errNome.classList.remove('visible');
+          }
+
+          // Validate Empresa
+          const errEmpresa = document.getElementById('errEmpresa');
+          if (!empresa) {
+            errEmpresa.classList.add('visible');
+            isValid = false;
+          } else {
+            errEmpresa.classList.remove('visible');
+          }
+
+          // Validate WhatsApp (10 or 11 digits)
+          const errWhatsapp = document.getElementById('errWhatsapp');
+          if (whatsappDigits.length < 10) {
+            errWhatsapp.classList.add('visible');
+            isValid = false;
+          } else {
+            errWhatsapp.classList.remove('visible');
+          }
+
+          // Validate Faturamento
+          const errFaturamento = document.getElementById('errFaturamento');
+          if (!faturamento) {
+            errFaturamento.classList.add('visible');
+            isValid = false;
+          } else {
+            errFaturamento.classList.remove('visible');
+          }
+
+          if (!isValid) return;
+
+          const btnEnviar = leadForm.querySelector('button[type="submit"]');
+          if (btnEnviar) { btnEnviar.disabled = true; btnEnviar.style.opacity = '0.6'; }
+          const pagina = new URLSearchParams(location.search);
+          fetch('/painel/api/publico/lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              nome: nome, empresa: empresa, whatsapp: whatsapp, faturamento: faturamento, interesse: interesse,
+              site: (document.getElementById('inputSite') || {}).value || '',
+              utm_source: pagina.get('utm_source') || '', utm_medium: pagina.get('utm_medium') || '',
+              utm_campaign: pagina.get('utm_campaign') || '', gclid: pagina.get('gclid') || ''
+            })
+          }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+            .then(function (res) {
+              if (btnEnviar) { btnEnviar.disabled = false; btnEnviar.style.opacity = ''; }
+              if (!res.ok) { alertaErro(res.d && res.d.erro ? res.d.erro : 'Não foi possível enviar agora. Tente novamente em instantes.'); return; }
+              mostrarConfirmacao();
+            })
+            .catch(function () {
+              if (btnEnviar) { btnEnviar.disabled = false; btnEnviar.style.opacity = ''; }
+              alertaErro('Não foi possível enviar agora. Verifique sua conexão e tente novamente.');
+            });
+        });
+      }
+
+      function alertaErro(msg) {
+        let el = document.getElementById('formErroEnvio');
+        if (!el) { el = document.createElement('div'); el.id = 'formErroEnvio'; el.setAttribute('role', 'alert'); el.style.cssText = 'margin-top:1rem;color:#ffd2c2;font-size:.9rem'; leadForm.appendChild(el); }
+        el.textContent = msg;
+      }
+
+      function mostrarConfirmacao() {
+          const nome = document.getElementById('inputNome').value.trim();
+          const empresa = document.getElementById('inputEmpresa').value.trim();
+          const whatsapp = whatsappInput.value.trim();
+          const faturamento = document.getElementById('selectFaturamento').value;
+          const interesse = document.getElementById('selectInteresse').value || 'Ainda não sei';
+          const errEl = document.getElementById('formErroEnvio'); if (errEl) errEl.textContent = '';
+
+          // Display confirmation state
+
+          confSummaryText.innerHTML =
+            '<strong>Nome:</strong> ' + escapeHTML(nome) + '<br>' +
+            '<strong>Empresa:</strong> ' + escapeHTML(empresa) + '<br>' +
+            '<strong>WhatsApp:</strong> ' + escapeHTML(whatsapp) + '<br>' +
+            '<strong>Faturamento anual:</strong> ' + escapeHTML(faturamento) + '<br>' +
+            '<strong>Interesse:</strong> ' + escapeHTML(interesse);
+
+          leadForm.style.display = 'none';
+          formConfirmation.classList.add('active');
+      }
+
+      if (resetFormBtn && leadForm && formConfirmation) {
+        resetFormBtn.addEventListener('click', function () {
+          leadForm.reset();
+          formConfirmation.classList.remove('active');
+          leadForm.style.display = 'block';
+        });
+      }
+
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      /* ----------------------------------------------------------------------
+         7. PRESENTATION MODAL & SUMMARY DOWNLOAD
+         ---------------------------------------------------------------------- */
+      const openPresentationBtn = document.getElementById('openPresentationBtn');
+      const presentationModal = document.getElementById('presentationModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalGoContactBtn = document.getElementById('modalGoContactBtn');
+      const downloadSummaryFileBtn = document.getElementById('downloadSummaryFileBtn');
+
+      function closeModal() {
+        if (presentationModal) {
+          presentationModal.classList.remove('open');
+        }
+      }
+
+      if (openPresentationBtn && presentationModal) {
+        openPresentationBtn.addEventListener('click', function () {
+          presentationModal.classList.add('open');
+        });
+      }
+
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeModal);
+      }
+
+      if (modalGoContactBtn) {
+        modalGoContactBtn.addEventListener('click', closeModal);
+      }
+
+      if (presentationModal) {
+        presentationModal.addEventListener('click', function (e) {
+          if (e.target === presentationModal) {
+            closeModal();
+          }
+        });
+      }
+
+      if (false && downloadSummaryFileBtn) {
+        downloadSummaryFileBtn.addEventListener('click', function () {
+          const content = [
+            'LUÍS TORRES CONSULTORIA',
+            'luistorresconsultoria.com.br',
+            'Consultoria comercial e automatizações para indústrias de alimentos e bens de consumo (FMCG)',
+            '-----------------------------------------------------------------------',
+            '',
+            'LUÍS CARLOS TORRES',
+            'Mais de 30 anos em bens de consumo e indústria de alimentos.',
+            '',
+            'SEIS FRENTES DE TRABALHO:',
+            '1. Estruturação de equipe: Funções, metas e indicadores claros; reestruturação de equipe comercial com mais de 500 profissionais.',
+            '2. Divisão de áreas: Regiões e territórios redefinidos para cada equipe saber onde atuar e o que entregar.',
+            '3. Atendimento mais próximo: Presença em mais cidades e clientes a curto prazo de deslocamento.',
+            '4. Áreas menores, mais foco: Quanto menor o território, maior a frequência e o resultado por visita.',
+            '5. Grandes redes e Key Accounts: Negociação estratégica e integração com Produção, Logística e Financeiro.',
+            '6. Pequeno varejo: Cobertura de 1 a 5 checkouts, onde a marca ganha distribuição e participação.',
+            '',
+            'AUTOMAÇÃO E REDUÇÃO DE CUSTOS:',
+            'Para empresas com faturamento acima de R$ 5 milhões: mapeamos processos, automatizamos rotinas e reduzimos custos; sem investimento inicial; remuneração de 20% do valor efetivamente reduzido.',
+            'Etapas: Mapear -> Automatizar -> Medir -> Dividir o ganho.',
+            '',
+            'COMO TRABALHO:',
+            'Diagnóstico -> Desenho -> Implantação -> Acompanhamento',
+            '',
+            'CONTATO:',
+            'Agende uma conversa de 30 minutos em luistorresconsultoria.com.br'
+          ].join('\n');
+
+          const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Luis-Torres-Consultoria-Apresentacao.txt';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          closeModal();
+        });
+      }
+    })();
+  </script>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a class="wa-float" href="https://wa.me/5517992427447?text=Ol%C3%A1%2C%20Lu%C3%ADs!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20a%20consultoria." target="_blank" rel="noopener" aria-label="Falar com Luís Torres no WhatsApp">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.86 3 3.05 8.8 3.05 15.97c0 2.29.6 4.52 1.74 6.49L3 29l6.72-1.76a12.96 12.96 0 0 0 6.31 1.61h.01c7.17 0 12.98-5.8 12.98-12.97C29.02 8.8 23.21 3 16.04 3zm0 23.68h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-3.99 1.04 1.07-3.88-.26-.4a10.74 10.74 0 0 1-1.65-5.73c0-5.95 4.85-10.79 10.81-10.79 2.88 0 5.59 1.12 7.63 3.16a10.7 10.7 0 0 1 3.16 7.63c0 5.96-4.85 10.71-10.86 10.71zm5.93-8.07c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.51-.16-.73.16-.22.32-.84 1.06-1.03 1.28-.19.22-.38.24-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.5.14-.66.14-.14.32-.38.49-.57.16-.19.22-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.41-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.22 2.28 3.48 5.53 4.88.77.33 1.37.53 1.84.68.77.25 1.48.21 2.04.13.62-.09 1.92-.79 2.19-1.54.27-.76.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z"/></svg>
+    <span class="wa-label">Fale com o Luís</span>
+  </a>
+  <style>
+    .wa-float{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;align-items:center;gap:10px;
+      background:#0e4d45;color:#fff;text-decoration:none;font:600 15px/1 Inter,system-ui,sans-serif;
+      padding:14px 20px 14px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(11,47,42,.35);
+      border:2px solid #d7f36b;transition:transform .2s ease, background .2s ease}
+    .wa-float svg{color:#d7f36b;flex:none}
+    .wa-float:hover{transform:translateY(-2px);background:#0b2f2a}
+    @media (max-width:640px){.wa-float{padding:14px;right:16px;bottom:16px}.wa-float .wa-label{display:none}}
+  </style>
+</body>
+</html>
